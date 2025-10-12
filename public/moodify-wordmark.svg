@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" fill="none" role="img" aria-label="Moodify wordmark">
+  <defs>
+    <linearGradient id="dnaFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1DB954" />
+      <stop offset="1" stop-color="#2BE67D" />
+    </linearGradient>
+    <clipPath id="pillClip">
+      <circle cx="160" cy="60" r="38" />
+      <circle cx="240" cy="60" r="38" />
+      <path d="M118,60 C126,58 130,56 132,54 L132,66 C130,64 126,62 118,60 Z" />
+      <path d="M292,60 C284,58 280,56 276,54 L276,66 C280,64 284,62 292,60 Z" />
+      <rect x="202" y="50" width="36" height="20" rx="10" ry="10" />
+    </clipPath>
+  </defs>
+
+  <!-- Sol M -->
+  <text x="24" y="90" font-size="84" font-weight="900" fill="#ffffff" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">M</text>
+
+  <!-- DNA kapsül (oo yerine) - iki balon ve sivri uçlar -->
+  <g id="dna-shape" fill="url(#dnaFill)">
+    <circle cx="160" cy="60" r="38" />
+    <circle cx="240" cy="60" r="38" />
+    <path d="M118,60 C126,58 130,56 132,54 L132,66 C130,64 126,62 118,60 Z" />
+    <path d="M292,60 C284,58 280,56 276,54 L276,66 C280,64 284,62 292,60 Z" />
+    <rect x="202" y="50" width="36" height="20" rx="10" ry="10" />
+  </g>
+  <g clip-path="url(#pillClip)" opacity="0.98">
+    <g stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+      <!-- Sol lob şeritleri: dıştan içe uzun-orta-kısa-orta-uzun -->
+      <line x1="136" y1="30" x2="136" y2="90" />
+      <line x1="144" y1="36" x2="144" y2="84" />
+      <line x1="152" y1="42" x2="152" y2="78" />
+      <line x1="160" y1="48" x2="160" y2="72" />
+      <line x1="168" y1="42" x2="168" y2="78" />
+      <line x1="176" y1="36" x2="176" y2="84" />
+      <!-- Sağ lob şeritleri: simetrik -->
+      <line x1="224" y1="36" x2="224" y2="84" />
+      <line x1="232" y1="42" x2="232" y2="78" />
+      <line x1="240" y1="48" x2="240" y2="72" />
+      <line x1="248" y1="42" x2="248" y2="78" />
+      <line x1="256" y1="36" x2="256" y2="84" />
+      <line x1="264" y1="30" x2="264" y2="90" />
+    </g>
+    <!-- Merkez bağ noktaları (çift sarmal detay) -->
+    <circle cx="176" cy="60" r="3" fill="#ffffff" />
+    <circle cx="224" cy="60" r="3" fill="#ffffff" />
+  </g>
+
+  <!-- Dış kontur: koyu arkaplanda hafif ayrım için -->
+  <g id="dna-outline" fill="none" stroke="#ffffff" stroke-opacity="0.23" stroke-width="2">
+    <circle cx="160" cy="60" r="38" />
+    <circle cx="240" cy="60" r="38" />
+    <path d="M118,60 C126,58 130,56 132,54 L132,66 C130,64 126,62 118,60 Z" />
+    <path d="M292,60 C284,58 280,56 276,54 L276,66 C280,64 284,62 292,60 Z" />
+    <rect x="202" y="50" width="36" height="20" rx="10" ry="10" />
+  </g>
+
+  <!-- Sağ "dify" -->
+  <text x="330" y="90" font-size="84" font-weight="900" fill="#ffffff" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">dify</text>
+
+  <!-- Kontrast için dış gölge (kaldırıldı: şekil birleşimi ile yeterli) -->
+</svg>
