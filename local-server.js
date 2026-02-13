@@ -52,8 +52,18 @@ const spotifyApi = new SpotifyWebApi({
 // CORS configuration
 app.use(cors({
   origin: (origin, callback) => {
-    // Development için tüm orijinlere izin ver (localhost varyasyonları dahil)
-    callback(null, true);
+    // Development için güvenli orijinlere izin ver
+    const allowedOrigins = [
+      'http://localhost:3000',
+      'http://127.0.0.1:3000',
+      'https://localhost:3000',
+      'https://127.0.0.1:3000'
+    ];
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('CORS policy: This origin is not allowed'));
+    }
   },
   credentials: true
 }));
@@ -170,8 +180,8 @@ app.get('/api/auth/spotify', (req, res) => {
     success: true,
     data: {
       authUrl: authUrl,
-      message: "Spotify OAuth döndürüldü URL'si oluşturuldu",
-      config: { redirectUri: redirectUriValue, scopes: scopesValue, state: stateValue }
+      message: "Spotify OAuth URL'si oluşturuldu",
+      // Hassas konfigürasyon detaylarını frontend'e göndermiyoruz
     }
   });
 });
@@ -226,8 +236,8 @@ const handleSpotifyCallback = async (req, res) => {
         expires_in: data.body['expires_in'],
         refresh_token: data.body['refresh_token'],
         scope: data.body['scope'],
-        message: 'Spotify OAuth başarıyla tamamlandı',
-        config: { redirectUri: redirectUriValue }
+        message: 'Spotify OAuth başarıyla tamamlandı'
+        // Hassas konfigürasyon detaylarını frontend'e göndermiyoruz
       }
     });
   } catch (error) {

@@ -113,8 +113,7 @@ class APIClient {
   ): Promise<T> {
     const url = `${this.baseURL}${endpoint}`;
     
-    console.log('Making API request to:', url);
-    console.log('Request options:', options);
+    // Hassas verileri loglamamak için Request options logu kaldırıldı veya kısıtlandı
     
     const headers: Record<string, string> = {};
     // Accept her zaman JSON; GET isteklerinde Content-Type eklemeyelim
