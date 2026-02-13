@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Moodify Logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1DB954" />
+      <stop offset="100%" stop-color="#1ed760" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="24" height="24" rx="6" fill="none"/>
+  <path d="M4 18V6l4 6 4-6v12" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="20" cy="4" r="1.5" fill="#1DB954" opacity="0.85" />
+</svg>

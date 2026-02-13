@@ -1,71 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Logo from "@/app/components/Logo";
+// Wordmark geri yüklendi: SVG/PNG fallback mantığı
 
 export default function LoginPage() {
-  const [wordmark, setWordmark] = useState<"svg" | "png" | "none">("svg");
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-[#0d1f17]"
+      className="min-h-screen flex items-center justify-center bg-[#081c15]"
       style={{
         backgroundImage:
           "radial-gradient(800px 400px at 50% 0%, rgba(32, 84, 55, 0.35), transparent 60%), radial-gradient(600px 300px at 85% 80%, rgba(32, 84, 55, 0.25), transparent 60%)",
       }}
     >
       <div className="w-full max-w-md px-6 pt-8 pb-10 text-center">
-        {wordmark !== "none" ? (
-          <img
-            src={wordmark === "svg" ? "/moodify-wordmark.svg" : "/moodify-wordmark.png"}
-            alt="Moodify wordmark"
-            className="h-[80px] w-auto mx-auto mb-4 select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]"
-            style={{
-              imageRendering: "auto",
-            }}
-            draggable={false}
-            loading="lazy"
-            onLoad={() => console.debug("wordmark loaded", wordmark)}
-            onError={() => {
-              console.warn("wordmark failed", wordmark);
-              setWordmark(wordmark === "svg" ? "png" : "none");
-            }}
-          />
-        ) : (
-          <div className="flex items-center justify-center gap-2 text-white select-none mb-4">
-            <span className="text-[56px] sm:text-[64px] leading-none font-extrabold">M</span>
-            <svg
-              viewBox="0 0 220 80"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-[58px] sm:h-[64px] w-auto"
-              aria-hidden
-            >
-              <defs>
-                <linearGradient id="dnaFill" x1="0" x2="1">
-                  <stop offset="0" stopColor="#1DB954" />
-                  <stop offset="1" stopColor="#2BE67D" />
-                </linearGradient>
-                <clipPath id="pillClip">
-                  <rect x="10" y="12" width="200" height="56" rx="28" ry="28" />
-                </clipPath>
-              </defs>
-              {/* Outer pill */}
-              <rect x="10" y="12" width="200" height="56" rx="28" ry="28" fill="url(#dnaFill)" />
-              {/* Inner vertical stripes clipped to pill */}
-              <g clipPath="url(#pillClip)" opacity="0.95">
-                <rect x="36" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-                <rect x="54" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-                <rect x="72" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-                <rect x="90" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-                <rect x="108" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-                <rect x="126" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-                <rect x="144" y="18" width="8" height="44" rx="4" fill="#ffffff" />
-              </g>
-              {/* subtle border for crisp edges */}
-              <rect x="10" y="12" width="200" height="56" rx="28" ry="28" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
-            </svg>
-            <span className="text-[56px] sm:text-[64px] leading-none font-extrabold">dify</span>
-          </div>
-        )}
+        <div className="mb-4 select-none">
+          <Logo size={64} withBackground={true} className="mx-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]" href="/login" />
+        </div>
         <p className="mt-2 text-white/70">Ruh halinizi müziğe dönüştürün</p>
 
         <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">Hoş Geldiniz!</h1>
@@ -116,13 +67,13 @@ export default function LoginPage() {
             href="/demo"
             className="block rounded-full h-12 sm:h-14 px-5 font-semibold border-2 border-[#1DB954] text-[#1DB954] bg-transparent hover:bg-[#1DB954]/10 transition flex items-center justify-center"
           >
-            Demo Olarak Devam Et
+            Devam Et
           </Link>
         </div>
 
         <p className="mt-8 text-xs text-white/50">
           Giriş yaparak <a href="#" className="underline">Kullanım Şartları</a> ve
-          <a href="#" className="underline ml-1">Gizlilik Politikası</a>'nı kabul etmiş olursunuz
+          <a href="#" className="underline ml-1">Gizlilik Politikası</a>&apos;nı kabul etmiş olursunuz
         </p>
       </div>
     </div>

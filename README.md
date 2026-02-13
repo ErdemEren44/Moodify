@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moodify 🎵
 
-## Getting Started
+Moodify, ruh halinizi analiz ederek size en uygun Spotify şarkılarını ve çalma listelerini öneren yapay zeka destekli bir web uygulamasıdır.
 
-First, run the development server:
+## 🚀 Özellikler
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Yapay Zeka Destekli Öneriler:** Google Gemini AI kullanarak ruh halinizi analiz eder.
+- **Spotify Entegrasyonu:** Gerçek zamanlı Spotify verileriyle şarkı arama ve öneri alma.
+- **Kişiselleştirilmiş Deneyim:** Kullanıcı profilinize göre özelleştirilmiş müzik keşfi.
+- **Modern Arayüz:** Karanlık mod odaklı, şık ve kullanıcı dostu tasarım.
+- **Geçmiş Takibi:** Aradığınız ruh hallerini ve önerilen şarkıları kolayca takip edin.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Teknoloji Yığını
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:** Next.js 15 (App Router), React 19, Tailwind CSS 4
+- **Backend:** Node.js, Express
+- **Yapay Zeka:** Google Generative AI (Gemini Pro)
+- **API:** Spotify Web API
+- **Diller:** TypeScript, JavaScript
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Kurulum
 
-## Learn More
+Projeyi yerelinizde çalıştırmak için aşağıdaki adımları takip edin:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Depoyu klonlayın:**
+   ```bash
+   git clone https://github.com/kullaniciadi/moodify.git
+   cd moodify
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Bağımlılıkları yükleyin:**
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Çevresel değişkenleri ayarlayın:**
+   `.env.example` dosyasını `.env.local` olarak kopyalayın ve gerekli API anahtarlarını doldurun:
+   - `SPOTIFY_CLIENT_ID`: Spotify Developer Dashboard'dan alın.
+   - `SPOTIFY_CLIENT_SECRET`: Spotify Developer Dashboard'dan alın.
+   - `GEMINI_API_KEY`: Google AI Studio'dan alın.
 
-## Deploy on Vercel
+4. **SSL sertifikalarını oluşturun (Yerel geliştirme için):**
+   ```bash
+   npm run cert
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. **Uygulamayı başlatın:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Aynı anda iki terminalde çalıştırmanız gerekir:
+
+   **Terminal 1 (Backend):**
+   ```bash
+   npm run server
+   ```
+
+   **Terminal 2 (Frontend):**
+   ```bash
+   npm run dev
+   ```
+
+## 🔑 Spotify Yapılandırması
+
+Spotify Developer Dashboard'da uygulamanızın **Redirect URI** kısmına şu adresi eklediğinizden emin olun:
+`http://127.0.0.1:3000/auth/spotify/callback`
+
+
+---
+Moodify ile ruh halini müziğe dönüştür! ✨
